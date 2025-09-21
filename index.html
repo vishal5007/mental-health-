@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mindful Moments - Mental Wellness Support</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-brain"></i>
+                <span>Mindful Moments</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#ai-chat" class="nav-link">AI Chat</a></li>
+                <li><a href="#games" class="nav-link">Games</a></li>
+                <li><a href="#music" class="nav-link">Music</a></li>
+                <li><a href="#resources" class="nav-link">Resources</a></li>
+                <li><a href="#meditation" class="nav-link">Meditation</a></li>
+                <li><a href="#journal" class="nav-link">Journal</a></li>
+                <li><a href="#survey" class="nav-link">Daily Check</a></li>
+                <li><a href="#support" class="nav-link">Support</a></li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Your Mental Wellness Journey Starts Here</h1>
+            <p>Discover AI-powered tools, games, and support to nurture your mind and find inner peace</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary" onclick="scrollToSection('ai-chat')">Chat with AI</button>
+                <button class="btn btn-secondary" onclick="scrollToSection('survey')">Daily Check-in</button>
+            </div>
+        </div>
+        <div class="hero-image">
+            <div class="floating-elements">
+                <div class="floating-element">🧘‍♀️</div>
+                <div class="floating-element">🌸</div>
+                <div class="floating-element">🌿</div>
+                <div class="floating-element">💚</div>
+                <div class="floating-element">🤖</div>
+                <div class="floating-element">🎵</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Chatbot Section -->
+    <section id="ai-chat" class="ai-chat">
+        <div class="container">
+            <h2>AI Wellness Companion</h2>
+            <p class="section-subtitle">Your 24/7 mental health support buddy</p>
+            <div class="chat-container">
+                <div class="chat-messages" id="chat-messages">
+                    <div class="message ai-message">
+                        <div class="message-avatar">🤖</div>
+                        <div class="message-content">
+                            <p>Hello! I'm your AI wellness companion. I'm here to listen, support, and help you on your mental wellness journey. How are you feeling today?</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="chat-input-container">
+                    <input type="text" id="chat-input" placeholder="Type your message here..." maxlength="500">
+                    <button class="btn btn-primary" onclick="sendMessage()">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+                <div class="quick-responses">
+                    <button class="quick-response" onclick="sendQuickResponse('I\'m feeling anxious')">😰 Anxious</button>
+                    <button class="quick-response" onclick="sendQuickResponse('I\'m feeling sad')">😢 Sad</button>
+                    <button class="quick-response" onclick="sendQuickResponse('I need motivation')">💪 Motivation</button>
+                    <button class="quick-response" onclick="sendQuickResponse('Help me relax')">😌 Relax</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Microtherapy Games Section -->
+    <section id="games" class="games">
+        <div class="container">
+            <h2>Microtherapy Games</h2>
+            <p class="section-subtitle">Quick relaxation and cognitive exercises</p>
+            <div class="games-grid">
+                <div class="game-card">
+                    <h3>Breathing Puzzle</h3>
+                    <div class="game-area">
+                        <div class="breathing-puzzle" id="breathing-puzzle">
+                            <div class="puzzle-circle" id="puzzle-circle"></div>
+                            <div class="puzzle-instructions">Follow the pattern to unlock calm</div>
+                        </div>
+                        <button class="btn btn-primary" onclick="startBreathingPuzzle()">Start Game</button>
+                    </div>
+                </div>
+                <div class="game-card">
+                    <h3>Mindful Matching</h3>
+                    <div class="game-area">
+                        <div class="matching-game" id="matching-game">
+                            <div class="game-grid" id="game-grid"></div>
+                        </div>
+                        <button class="btn btn-primary" onclick="startMatchingGame()">Start Game</button>
+                    </div>
+                </div>
+                <div class="game-card">
+                    <h3>Relaxation Timer</h3>
+                    <div class="game-area">
+                        <div class="relaxation-timer" id="relaxation-timer">
+                            <div class="timer-display">5:00</div>
+                            <div class="timer-controls">
+                                <button class="timer-btn" onclick="setTimer(300)">5 min</button>
+                                <button class="timer-btn" onclick="setTimer(600)">10 min</button>
+                                <button class="timer-btn" onclick="setTimer(900)">15 min</button>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary" onclick="startRelaxationTimer()">Start Timer</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Music Therapy Section -->
+    <section id="music" class="music">
+        <div class="container">
+            <h2>Mood-Based Music & Poetry</h2>
+            <p class="section-subtitle">Personalized therapeutic content based on your mood</p>
+            <div class="music-container">
+                <div class="mood-survey">
+                    <h3>How are you feeling right now?</h3>
+                    <div class="mood-options">
+                        <button class="mood-btn" data-mood="happy" onclick="selectMood('happy')">😊 Happy</button>
+                        <button class="mood-btn" data-mood="calm" onclick="selectMood('calm')">😌 Calm</button>
+                        <button class="mood-btn" data-mood="sad" onclick="selectMood('sad')">😢 Sad</button>
+                        <button class="mood-btn" data-mood="anxious" onclick="selectMood('anxious')">😰 Anxious</button>
+                        <button class="mood-btn" data-mood="energetic" onclick="selectMood('energetic')">⚡ Energetic</button>
+                    </div>
+                </div>
+                <div class="music-player" id="music-player">
+                    <h3>Your Music Collection</h3>
+                    
+                    <!-- Spotify Playlists Section -->
+                    <div class="spotify-section">
+                        <h4>🎵 Curated Spotify Playlists</h4>
+                        <p class="spotify-intro">Discover carefully selected playlists for your mental wellness journey</p>
+                        
+                        <!-- Spotify Notice -->
+                        <div class="spotify-notice">
+                            <i class="fas fa-info-circle"></i>
+                            <p><strong>Note:</strong> Spotify embeds play 30-second previews. For full songs, use "Open in Spotify" or log into your Spotify account.</p>
+                        </div>
+                        
+                        <div class="playlist-grid">
+                            <div class="playlist-card">
+                                <h5>😌 Relaxation & Meditation</h5>
+                                <p>Calming ambient sounds and gentle melodies</p>
+                                <div class="playlist-preview">
+                                    <iframe src="https://open.spotify.com/embed/playlist/37i9dQZF1DX3Ogo9pFvBkY" 
+                                            width="100%" height="80" frameborder="0" 
+                                            allowtransparency="true" allow="encrypted-media"
+                                            onload="handleSpotifyLoad(this)" 
+                                            onerror="handleSpotifyError(this)"></iframe>
+                                </div>
+                                <div class="playlist-actions">
+                                    <a href="https://open.spotify.com/playlist/37i9dQZF1DX3Ogo9pFvBkY" 
+                                       target="_blank" class="spotify-link primary">
+                                        <i class="fab fa-spotify"></i> Open in Spotify
+                                    </a>
+                                    <button class="spotify-link secondary" onclick="copyPlaylistLink('37i9dQZF1DX3Ogo9pFvBkY')">
+                                        <i class="fas fa-copy"></i> Copy Link
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="playlist-card">
+                                <h5>😊 Happy & Uplifting</h5>
+                                <p>Positive vibes to boost your mood</p>
+                                <div class="playlist-preview">
+                                    <iframe src="https://open.spotify.com/embed/playlist/37i9dQZF1DX3XGsOLiRe4g" 
+                                            width="100%" height="80" frameborder="0" 
+                                            allowtransparency="true" allow="encrypted-media"
+                                            onload="handleSpotifyLoad(this)" 
+                                            onerror="handleSpotifyError(this)"></iframe>
+                                </div>
+                                <div class="playlist-actions">
+                                    <a href="https://open.spotify.com/playlist/37i9dQZF1DX3XGsOLiRe4g" 
+                                       target="_blank" class="spotify-link primary">
+                                        <i class="fab fa-spotify"></i> Open in Spotify
+                                    </a>
+                                    <button class="spotify-link secondary" onclick="copyPlaylistLink('37i9dQZF1DX3XGsOLiRe4g')">
+                                        <i class="fas fa-copy"></i> Copy Link
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="playlist-card">
+                                <h5>😴 Sleep & Deep Rest</h5>
+                                <p>Soothing sounds for better sleep</p>
+                                <div class="playlist-preview">
+                                    <iframe src="https://open.spotify.com/embed/playlist/37i9dQZF1DWZd79rJ6a7lp" 
+                                            width="100%" height="80" frameborder="0" 
+                                            allowtransparency="true" allow="encrypted-media"
+                                            onload="handleSpotifyLoad(this)" 
+                                            onerror="handleSpotifyError(this)"></iframe>
+                                </div>
+                                <div class="playlist-actions">
+                                    <a href="https://open.spotify.com/playlist/37i9dQZF1DWZd79rJ6a7lp" 
+                                       target="_blank" class="spotify-link primary">
+                                        <i class="fab fa-spotify"></i> Open in Spotify
+                                    </a>
+                                    <button class="spotify-link secondary" onclick="copyPlaylistLink('37i9dQZF1DWZd79rJ6a7lp')">
+                                        <i class="fas fa-copy"></i> Copy Link
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="playlist-card">
+                                <h5>🧘‍♀️ Mindfulness & Focus</h5>
+                                <p>Concentration and meditation music</p>
+                                <div class="playlist-preview">
+                                    <iframe src="https://open.spotify.com/embed/playlist/37i9dQZF1DX8Uebhn9wtqo" 
+                                            width="100%" height="80" frameborder="0" 
+                                            allowtransparency="true" allow="encrypted-media"
+                                            onload="handleSpotifyLoad(this)" 
+                                            onerror="handleSpotifyError(this)"></iframe>
+                                </div>
+                                <div class="playlist-actions">
+                                    <a href="https://open.spotify.com/playlist/37i9dQZF1DX8Uebhn9wtqo" 
+                                       target="_blank" class="spotify-link primary">
+                                        <i class="fab fa-spotify"></i> Open in Spotify
+                                    </a>
+                                    <button class="spotify-link secondary" onclick="copyPlaylistLink('37i9dQZF1DX8Uebhn9wtqo')">
+                                        <i class="fas fa-copy"></i> Copy Link
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="playlist-card">
+                                <h5>💪 Motivation & Energy</h5>
+                                <p>Energetic beats to get you moving</p>
+                                <div class="playlist-preview">
+                                    <iframe src="https://open.spotify.com/embed/playlist/37i9dQZF1DX7KNKjOK0o75" 
+                                            width="100%" height="80" frameborder="0" 
+                                            allowtransparency="true" allow="encrypted-media"
+                                            onload="handleSpotifyLoad(this)" 
+                                            onerror="handleSpotifyError(this)"></iframe>
+                                </div>
+                                <div class="playlist-actions">
+                                    <a href="https://open.spotify.com/playlist/37i9dQZF1DX7KNKjOK0o75" 
+                                       target="_blank" class="spotify-link primary">
+                                        <i class="fab fa-spotify"></i> Open in Spotify
+                                    </a>
+                                    <button class="spotify-link secondary" onclick="copyPlaylistLink('37i9dQZF1DX7KNKjOK0o75')">
+                                        <i class="fas fa-copy"></i> Copy Link
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="playlist-card">
+                                <h5>🌿 Nature & Healing</h5>
+                                <p>Natural sounds and healing frequencies</p>
+                                <div class="playlist-preview">
+                                    <iframe src="https://open.spotify.com/embed/playlist/37i9dQZF1DX4WYpdgoIcn6" 
+                                            width="100%" height="80" frameborder="0" 
+                                            allowtransparency="true" allow="encrypted-media"
+                                            onload="handleSpotifyLoad(this)" 
+                                            onerror="handleSpotifyError(this)"></iframe>
+                                </div>
+                                <div class="playlist-actions">
+                                    <a href="https://open.spotify.com/playlist/37i9dQZF1DX4WYpdgoIcn6" 
+                                       target="_blank" class="spotify-link primary">
+                                        <i class="fab fa-spotify"></i> Open in Spotify
+                                    </a>
+                                    <button class="spotify-link secondary" onclick="copyPlaylistLink('37i9dQZF1DX4WYpdgoIcn6')">
+                                        <i class="fas fa-copy"></i> Copy Link
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Alternative Options -->
+                        <div class="spotify-alternatives">
+                            <h5>🎧 Having trouble with Spotify?</h5>
+                            <div class="alternative-options">
+                                <button class="alt-btn" onclick="showSpotifyHelp()">
+                                    <i class="fas fa-question-circle"></i>
+                                    Troubleshooting Guide
+                                </button>
+                                <button class="alt-btn" onclick="openSpotifyWeb()">
+                                    <i class="fas fa-external-link-alt"></i>
+                                    Open Spotify Web Player
+                                </button>
+                                <button class="alt-btn" onclick="downloadSpotifyApp()">
+                                    <i class="fas fa-download"></i>
+                                    Download Spotify App
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- File Upload Section -->
+                    <div class="file-upload-section">
+                        <label for="audio-upload" class="upload-btn">
+                            <i class="fas fa-upload"></i>
+                            Upload Your Audio Files
+                        </label>
+                        <input type="file" id="audio-upload" accept="audio/*" multiple style="display: none;">
+                        <p class="upload-hint">Supported formats: MP3, WAV, OGG, M4A</p>
+                    </div>
+                    
+                    <!-- Custom Audio List -->
+                    <div class="custom-audio-list" id="custom-audio-list">
+                        <p class="no-audio-message">No custom audio files uploaded yet. Upload some files to get started!</p>
+                    </div>
+                    
+                    <h3>Music Player</h3>
+                    <div class="music-controls">
+                        <button class="control-btn" onclick="playMusic()">
+                            <i class="fas fa-play"></i>
+                        </button>
+                        <button class="control-btn" onclick="pauseMusic()">
+                            <i class="fas fa-pause"></i>
+                        </button>
+                        <button class="control-btn" onclick="stopMusic()">
+                            <i class="fas fa-stop"></i>
+                        </button>
+                        <button class="control-btn" onclick="nextTrack()">
+                            <i class="fas fa-forward"></i>
+                        </button>
+                    </div>
+                    <div class="volume-control">
+                        <label for="volume-slider">Volume:</label>
+                        <input type="range" id="volume-slider" min="0" max="100" value="70" oninput="setVolume(this.value)">
+                        <span id="volume-value">70%</span>
+                    </div>
+                    <div class="track-info">
+                        <p id="track-title">No track selected</p>
+                        <p id="track-duration">--:--</p>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress" id="progress"></div>
+                    </div>
+                </div>
+                <div class="poetry-generator" id="poetry-generator">
+                    <h3>AI-Generated Poetry</h3>
+                    <div class="poem-display" id="poem-display">
+                        <p>Your personalized poem will appear here...</p>
+                    </div>
+                    <button class="btn btn-outline" onclick="generatePoem()">Generate New Poem</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Crisis Radar Section -->
+    <section id="crisis-radar" class="crisis-radar">
+        <div class="container">
+            <h2>Crisis Support & Safety</h2>
+            <p class="section-subtitle">24/7 crisis intervention and support</p>
+            <div class="crisis-container">
+                <div class="crisis-detection">
+                    <h3>Safety First</h3>
+                    <p>Our AI monitors for crisis indicators and provides immediate support</p>
+                    <div class="crisis-features">
+                        <div class="feature-item">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>Real-time crisis detection</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-phone"></i>
+                            <span>Emergency number auto-dial</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-heart"></i>
+                            <span>Immediate mood enhancement</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="crisis-support">
+                    <h3>Emergency Support</h3>
+                    <div class="emergency-contacts">
+                        <button class="emergency-btn" onclick="callEmergency('988')">
+                            <i class="fas fa-phone"></i>
+                            Call 988 (Crisis Hotline)
+                        </button>
+                        <button class="emergency-btn" onclick="textCrisis('741741')">
+                            <i class="fas fa-sms"></i>
+                            Text HOME to 741741
+                        </button>
+                        <button class="emergency-btn" onclick="callEmergency('911')">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            Call 911 (Emergency)
+                        </button>
+                    </div>
+                    <div class="crisis-resources">
+                        <h4>Immediate Help Resources</h4>
+                        <ul>
+                            <li><a href="https://988lifeline.org/chat/" target="_blank">988 Crisis Chat</a></li>
+                            <li><a href="https://www.crisistextline.org/" target="_blank">Crisis Text Line</a></li>
+                            <li><a href="https://suicidepreventionlifeline.org/" target="_blank">Suicide Prevention Lifeline</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Daily Survey Section -->
+    <section id="survey" class="survey">
+        <div class="container">
+            <h2>Daily Wellness Check-in</h2>
+            <p class="section-subtitle">Track your progress and build healthy habits</p>
+            <div class="survey-container">
+                <div class="survey-form" id="survey-form">
+                    <h3>How are you today?</h3>
+                    <div class="survey-question">
+                        <label>Mood (1-10):</label>
+                        <div class="mood-scale">
+                            <input type="range" id="mood-scale" min="1" max="10" value="5">
+                            <span id="mood-value">5</span>
+                        </div>
+                    </div>
+                    <div class="survey-question">
+                        <label>Stress Level (1-10):</label>
+                        <div class="stress-scale">
+                            <input type="range" id="stress-scale" min="1" max="10" value="5">
+                            <span id="stress-value">5</span>
+                        </div>
+                    </div>
+                    <div class="survey-question">
+                        <label>Family/Friends Interaction:</label>
+                        <select id="interaction-level">
+                            <option value="excellent">Excellent</option>
+                            <option value="good">Good</option>
+                            <option value="fair">Fair</option>
+                            <option value="poor">Poor</option>
+                        </select>
+                    </div>
+                    <div class="survey-question">
+                        <label>What would you like to do today?</label>
+                        <div class="activity-options">
+                            <label><input type="checkbox" value="sing"> Sing</label>
+                            <label><input type="checkbox" value="dance"> Dance</label>
+                            <label><input type="checkbox" value="music"> Listen to Music</label>
+                            <label><input type="checkbox" value="memes"> Watch Memes</label>
+                        </div>
+                    </div>
+                    <div class="survey-question">
+                        <label>Need movie recommendations?</label>
+                        <select id="movie-preference">
+                            <option value="yes">Yes, please!</option>
+                            <option value="no">No, thanks</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-primary" onclick="submitSurvey()">Submit Daily Check-in</button>
+                </div>
+                <div class="survey-stats">
+                    <h3>Your Progress</h3>
+                    <div class="streak-counter">
+                        <div class="streak-item">
+                            <i class="fas fa-fire"></i>
+                            <span>Current Streak: <strong id="current-streak">0</strong> days</span>
+                        </div>
+                        <div class="streak-item">
+                            <i class="fas fa-calendar-check"></i>
+                            <span>Total Check-ins: <strong id="total-checkins">0</strong></span>
+                        </div>
+                    </div>
+                    <div class="badges-section">
+                        <h4>Your Badges</h4>
+                        <div class="badges-grid" id="badges-grid">
+                            <!-- Badges will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Sleep Coach Section -->
+    <section id="sleep-coach" class="sleep-coach">
+        <div class="container">
+            <h2>AI Sleep & Relaxation Coach</h2>
+            <p class="section-subtitle">Personalized sleep guidance and relaxation techniques</p>
+            <div class="sleep-container">
+                <div class="sleep-assessment">
+                    <h3>Sleep Assessment</h3>
+                    <div class="assessment-form">
+                        <div class="form-group">
+                            <label>What time do you usually go to bed?</label>
+                            <input type="time" id="bedtime">
+                        </div>
+                        <div class="form-group">
+                            <label>What time do you usually wake up?</label>
+                            <input type="time" id="waketime">
+                        </div>
+                        <div class="form-group">
+                            <label>How many hours do you sleep on average?</label>
+                            <input type="number" id="sleep-hours" min="1" max="12" value="8">
+                        </div>
+                        <div class="form-group">
+                            <label>How would you rate your sleep quality?</label>
+                            <select id="sleep-quality">
+                                <option value="excellent">Excellent</option>
+                                <option value="good">Good</option>
+                                <option value="fair">Fair</option>
+                                <option value="poor">Poor</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-primary" onclick="getSleepAdvice()">Get Sleep Advice</button>
+                    </div>
+                </div>
+                <div class="sleep-recommendations" id="sleep-recommendations">
+                    <h3>Your Personalized Sleep Plan</h3>
+                    <div class="recommendations-content">
+                        <p>Complete the sleep assessment to get personalized recommendations.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resources Section -->
+    <section id="resources" class="resources">
+        <div class="container">
+            <h2>Mental Wellness Resources</h2>
+            <div class="resources-grid">
+                <div class="resource-card">
+                    <div class="card-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>Self-Care Tips</h3>
+                    <p>Practical strategies for daily mental wellness and self-compassion</p>
+                    <button class="btn btn-outline" onclick="showResource('self-care')">Learn More</button>
+                </div>
+                <div class="resource-card">
+                    <div class="card-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Community Support</h3>
+                    <p>Connect with others on similar mental wellness journeys</p>
+                    <button class="btn btn-outline" onclick="showResource('community')">Join Community</button>
+                </div>
+                <div class="resource-card">
+                    <div class="card-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <h3>Educational Content</h3>
+                    <p>Learn about mental health, mindfulness, and wellness practices</p>
+                    <button class="btn btn-outline" onclick="showResource('education')">Explore</button>
+                </div>
+                <div class="resource-card">
+                    <div class="card-icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <h3>Crisis Support</h3>
+                    <p>Immediate help and crisis intervention resources</p>
+                    <button class="btn btn-outline" onclick="showResource('crisis')">Get Help</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Meditation Section -->
+    <section id="meditation" class="meditation">
+        <div class="container">
+            <h2>Guided Meditation</h2>
+            <div class="meditation-container">
+                <div class="meditation-player">
+                    <div class="player-visualization">
+                        <div class="breathing-circle"></div>
+                        <div class="breathing-text">Breathe In</div>
+                    </div>
+                    <div class="player-controls">
+                        <button class="control-btn" onclick="startMeditation()">
+                            <i class="fas fa-play"></i>
+                        </button>
+                        <button class="control-btn" onclick="pauseMeditation()">
+                            <i class="fas fa-pause"></i>
+                        </button>
+                        <button class="control-btn" onclick="resetMeditation()">
+                            <i class="fas fa-redo"></i>
+                        </button>
+                    </div>
+                    <div class="timer">5:00</div>
+                </div>
+                <div class="meditation-options">
+                    <h3>Choose Your Session</h3>
+                    <div class="session-options">
+                        <button class="session-btn active" data-time="300">5 min</button>
+                        <button class="session-btn" data-time="600">10 min</button>
+                        <button class="session-btn" data-time="900">15 min</button>
+                        <button class="session-btn" data-time="1800">30 min</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Journal Section -->
+    <section id="journal" class="journal">
+        <div class="container">
+            <h2>Mindful Journaling</h2>
+            <div class="journal-container">
+                <div class="journal-prompt">
+                    <h3>Today's Reflection</h3>
+                    <p id="daily-prompt">How are you feeling today? Take a moment to reflect on your emotions and thoughts.</p>
+                    <button class="btn btn-outline" onclick="getNewPrompt()">New Prompt</button>
+                </div>
+                <div class="journal-entry">
+                    <textarea id="journal-text" placeholder="Write your thoughts here..."></textarea>
+                    <div class="journal-actions">
+                        <button class="btn btn-primary" onclick="saveJournal()">Save Entry</button>
+                        <button class="btn btn-secondary" onclick="clearJournal()">Clear</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Support Section -->
+    <section id="support" class="support">
+        <div class="container">
+            <h2>Get Support</h2>
+            <div class="support-content">
+                <div class="support-info">
+                    <h3>You're Not Alone</h3>
+                    <p>If you're struggling with your mental health, there are people who care and want to help.</p>
+                    <div class="support-contacts">
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <div>
+                                <h4>National Crisis Hotline</h4>
+                                <p>988 - Available 24/7</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-globe"></i>
+                            <div>
+                                <h4>Online Support</h4>
+                                <p>Crisis Text Line: Text HOME to 741741</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="support-form">
+                    <h3>Contact Us</h3>
+                    <form id="support-form">
+                        <input type="text" placeholder="Your Name" required>
+                        <input type="email" placeholder="Your Email" required>
+                        <textarea placeholder="How can we help you?" required></textarea>
+                        <button type="submit" class="btn btn-primary">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Mindful Moments</h3>
+                    <p>Supporting your mental wellness journey with compassion and care.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#ai-chat">AI Chat</a></li>
+                        <li><a href="#games">Games</a></li>
+                        <li><a href="#music">Music</a></li>
+                        <li><a href="#survey">Daily Check</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Connect</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Mindful Moments. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Resource Modal -->
+    <div id="resource-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <!-- Crisis Detection Modal -->
+    <div id="crisis-modal" class="modal crisis-modal">
+        <div class="modal-content crisis-content">
+            <div class="crisis-header">
+                <i class="fas fa-exclamation-triangle"></i>
+                <h2>Crisis Support Available</h2>
+            </div>
+            <div class="crisis-body">
+                <p>We've detected you might be in crisis. Please know that help is available 24/7.</p>
+                <div class="crisis-actions">
+                    <button class="btn btn-danger" onclick="callEmergency('988')">
+                        <i class="fas fa-phone"></i> Call Crisis Hotline (988)
+                    </button>
+                    <button class="btn btn-warning" onclick="textCrisis('741741')">
+                        <i class="fas fa-sms"></i> Text Crisis Line
+                    </button>
+                    <button class="btn btn-primary" onclick="closeCrisisModal()">
+                        I'm Okay - Close
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
